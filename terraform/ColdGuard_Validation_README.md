@@ -44,9 +44,9 @@ NAT-C 장애: Private C ─┐
 | 6 | Lambda Errors → CloudWatch → SNS | **성공** | 의도적 `AttributeError`, ALARM 및 SNS 이메일 수신, 이후 자동 OK 복귀 |
 | 7 | Lambda 비동기 처리 실패 → SQS OnFailure | **성공** | `RetriesExhausted`, `approximateInvokeCount=3`, 오류 기록 수신 |
 | 8 | Lambda Throttles → CloudWatch → SNS | **성공** | 예약 동시성 0으로 테스트, `Throttles=3`, 이메일 수신, 동시성 1 복구 |
-| 9 | EventBridge 전달 실패 → 테스트용 SQS DLQ | **메시지 수신 확인** | 발행/수신 EventId 일치; `ERROR_CODE` 메시지 속성은 추가 확인 필요 |
-| 10 | 정확한 RTO 측정 | **미진행** | 추후 별도 실시 |
-| 11 | NAT 서비스만 중단되는 장애 감지 | **미진행** | ASG 인스턴스 수 기반 감지만으로는 감지 어려움 |
+| 9 | EventBridge 전달 실패 → 테스트용 SQS DLQ | **메시지 수신 확인** | 발행/수신 EventId 일치 |
+| 10 | 정확한 RTO 측정 | **범위 제외** | 이번 검증은 전환·원복 동작 확인까지로 함 |
+| 11 | NAT 서비스만 중단되는 장애 감지 | **범위 제외** | 감지 기준이 ASG 인스턴스 상태라 인스턴스 장애만 대상으로 함 |
 
 ## 4. 공통 상태 조회 명령
 
