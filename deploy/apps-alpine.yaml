@@ -1,3 +1,6 @@
+# 시설 앱(collector / controller / field-web) 처음 설치용 참조 매니페스트입니다.
+# 이미지는 ECR에서 받으며, 주소에 AWS 계정 ID가 들어가 공개 저장소에는 비워 둡니다.
+# 운영 중 이미지 교체는 ansible/README-apps.md의 deploy-apps.yml로 합니다.
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
@@ -43,7 +46,7 @@ spec:
         fsGroup: 10001
       containers:
         - name: collector
-          image: ghcr.io/kt-avocado-coldguard/coldguard-collector:alpine-test1
+          image: ""  # ECR digest는 ansible/playbooks/deploy-apps.yml로 지정
           imagePullPolicy: IfNotPresent
           command: ["python", "-m", "collector.data_collector"]
           envFrom:
@@ -106,7 +109,7 @@ spec:
         fsGroup: 10001
       containers:
         - name: controller
-          image: ghcr.io/kt-avocado-coldguard/coldguard-controller:alpine-test1
+          image: ""  # ECR digest는 ansible/playbooks/deploy-apps.yml로 지정
           imagePullPolicy: IfNotPresent
           command: ["python", "-m", "controller.controller_svc"]
           envFrom:
@@ -169,7 +172,7 @@ spec:
         fsGroup: 10001
       containers:
         - name: field-web
-          image: ghcr.io/kt-avocado-coldguard/coldguard-field-web:alpine-test1
+          image: ""  # ECR digest는 ansible/playbooks/deploy-apps.yml로 지정
           imagePullPolicy: IfNotPresent
           command: ["python", "-m", "field_web.field_web"]
           envFrom:

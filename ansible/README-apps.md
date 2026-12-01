@@ -23,7 +23,6 @@
 - 시설에 `/usr/local/bin/k3s`가 이미 설치되어 있어야 합니다. 다른 경로에 설치되어 있다면 `app_kubectl` 값을 변경합니다.
 - 기존 애플리케이션이 Ready 상태이고, replicas=1, Recreate 전략이어야 합니다. 해당 앱에는 HPA가 없어야 합니다.
 - 기존 Secret, ConfigMap, Bound PVC 및 Service가 있어야 합니다. 기존 키와 참조는 그대로 유지됩니다.
-- 최초 실행 전에 `deploy/apps-alpine.yaml`을 실제 시설 설정과 일치시켜야 합니다.
 - 최초 교체 전에 운영 담당자와 사용 가능한 상태 DB 백업 또는 스냅샷이 있는지 확인합니다.
   - 이 도구는 Deployment 설정을 백업하지만 SQLite/MySQL 데이터는 백업하지 않습니다.
   - 상태 DB를 절대 삭제하지 마세요.
@@ -47,7 +46,7 @@
 
 PVC, Service, Secret, ConfigMap은 적용하지 않습니다. 세 앱 모두 사전 검사를 통과해야 합니다.
 
-기존 통합 YAML은 인프라 참조용으로 유지합니다. 향후 전체 YAML을 다시 적용할 경우 이미지가 GHCR로 되돌아가지 않도록 조율해야 합니다.
+통합 YAML(`deploy/apps-alpine.yaml`)은 처음 설치용 참조로만 유지하며, 이 플레이북은 읽지 않습니다. 공개 저장소에 계정 ID를 넣지 않도록 이미지 값은 비워 두었고, 이미지는 이 플레이북으로 ECR digest를 지정합니다.
 
 ## **기존 Linux 제어 노드에 설치하기**
 
@@ -55,8 +54,8 @@ PVC, Service, Secret, ConfigMap은 적용하지 않습니다. 세 앱 모두 사
 
 ```
 cd ~/coldguard-iac
-git fetch origin
-git switch --track origin/feat/ansible-app-deploy  # 최초 체크아웃, 브랜치가 push된 이후
+git switch main
+git pull --ff-only
 cd ansible
 python3 -m venv .venv-apps
 . .venv-apps/bin/activate
@@ -190,7 +189,7 @@ ansible-playbook -i app-inventory.local.ini playbooks/deploy-apps.yml \
 
 이 작업은 데이터베이스 롤백이 아닙니다. 상태 또는 스키마 변경과 호환되지 않는 릴리스는 피하세요.
 
-## **기능 검증 / 별도로 필요한 확인**
+## **배포 뒤 기능 확인**
 
 - 롤아웃 성공은 readiness/liveness probe 통과를 의미하며, MQTT/DB의 전체 연동이 정상이라는 뜻은 아닙니다.
 - 운영 담당자: `fz01`~`fz05`의 최신 telemetry와 seq가 MySQL에서 증가하는지, 중복이 없는지 확인합니다.
